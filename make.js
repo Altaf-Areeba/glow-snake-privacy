@@ -1,7 +1,7 @@
 // Builds the public privacy policy pages (EN / DE / FR) for Google Play, AdMob and Amazon.
 // Run: node make.js  -> index.html (EN), de.html, fr.html
 const fs = require('fs');
-const UPDATED = { en: '27 November 2026', de: '27. November 2026', fr: '27 novembre 2026' };
+const UPDATED = { en: '2 December 2026', de: '2. Dezember 2026', fr: '2 décembre 2026' };
 const OWNER = 'Muhammad Altaf Khan', CITY = 'Karachi, Pakistan', EMAIL = 'altafresearch1@gmail.com';
 const T = {
   en: {
@@ -15,6 +15,7 @@ const T = {
       ['Purchases', 'Premium is bought through Google Play. Payment is handled by Google; we never receive your payment details. We only learn whether your purchase is active.'],
       ['Children', 'The game is meant for players aged 13 and over. We do not knowingly collect data from children under 13.'],
       ['Your rights', 'Under the GDPR and similar laws you can ask for access, correction or deletion of data and object to processing. Because we do not store personal data ourselves, most data can be deleted by clearing the app data. For ad data, use the Ad privacy settings or Google\'s tools. You may also complain to your local data protection authority. Contact: ' + `<a href="mailto:${EMAIL}">${EMAIL}</a>`],
+      ['Delete your data (Glow Snake)', 'Glow Snake (developer: ' + OWNER + ') has no accounts, so there is no account to delete. How to delete your data:<br>1. <b>Game data on your phone</b> (nickname, scores, skins, missions, settings): Android Settings → Apps → Glow Snake → Storage → <b>Clear data</b>, or uninstall the app. This deletes it at once and fully.<br>2. <b>Advertising data</b> (advertising ID, IP-based approximate location, ad interactions, crash and diagnostics data collected by Google AdMob): in the game open Menu → Privacy → Ad privacy settings, and in Android Settings → Google → Ads choose <b>Delete advertising ID</b>. Google keeps or deletes this data under its own retention rules (<a href="https://policies.google.com/technologies/retention">Google data retention</a>).<br>3. <b>Ask us</b>: email <a href="mailto:' + EMAIL + '?subject=Glow%20Snake%20data%20deletion">' + EMAIL + '</a> with the subject “Glow Snake data deletion”. We store no personal data on our own servers; we will answer within 30 days and help you contact Google if needed.<br>Purchase records are kept by Google Play as required by law; we do not keep them.', 'delete-data'],
       ['Changes', 'We will update this page when the app changes. The date below shows the latest version.']
     ], upd: 'Last updated', other: 'Deutsch · Français'
   },
@@ -29,6 +30,7 @@ const T = {
       ['Käufe', 'Premium kaufst du über Google Play. Die Zahlung wickelt Google ab; wir erhalten nie deine Zahlungsdaten, nur ob dein Kauf aktiv ist.'],
       ['Kinder', 'Das Spiel ist für Spieler ab 13 Jahren gedacht. Wir erheben wissentlich keine Daten von Kindern unter 13.'],
       ['Deine Rechte', 'Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch. Da wir selbst keine personenbezogenen Daten speichern, lassen sich die meisten Daten durch Löschen der App-Daten entfernen. Für Werbedaten nutze die Werbe-Datenschutz-Einstellungen oder die Tools von Google. Du kannst dich auch bei deiner Datenschutzbehörde beschweren. Kontakt: ' + `<a href="mailto:${EMAIL}">${EMAIL}</a>`],
+      ['Deine Daten löschen (Glow Snake)', 'Glow Snake (Entwickler: ' + OWNER + ') hat keine Konten, daher gibt es kein Konto zu löschen. So löschst du deine Daten:<br>1. <b>Spieldaten auf dem Handy</b> (Spitzname, Punkte, Skins, Missionen, Einstellungen): Android-Einstellungen → Apps → Glow Snake → Speicher → <b>Daten löschen</b>, oder App deinstallieren. Das löscht sie sofort und vollständig.<br>2. <b>Werbedaten</b> (Werbe-ID, ungefährer Standort aus der IP, Werbe-Interaktionen, Absturz- und Diagnosedaten von Google AdMob): im Spiel Menü → Datenschutz → Werbe-Datenschutz-Einstellungen, und in den Android-Einstellungen → Google → Werbung <b>Werbe-ID löschen</b>. Google speichert oder löscht diese Daten nach eigenen Regeln (<a href="https://policies.google.com/technologies/retention?hl=de">Google Datenspeicherung</a>).<br>3. <b>Anfrage an uns</b>: E-Mail an <a href="mailto:' + EMAIL + '?subject=Glow%20Snake%20data%20deletion">' + EMAIL + '</a> mit dem Betreff „Glow Snake data deletion“. Wir speichern keine personenbezogenen Daten auf eigenen Servern; wir antworten innerhalb von 30 Tagen und helfen dir bei Bedarf, Google zu kontaktieren.<br>Kaufbelege bewahrt Google Play gesetzlich auf; wir speichern sie nicht.', 'delete-data'],
       ['Änderungen', 'Wir aktualisieren diese Seite, wenn sich die App ändert. Das Datum unten zeigt die aktuelle Fassung.']
     ], upd: 'Stand', other: 'English · Français'
   },
@@ -43,6 +45,7 @@ const T = {
       ['Achats', 'Premium s\'achète via Google Play. Le paiement est géré par Google ; nous ne recevons jamais tes données de paiement, seulement l\'information que ton achat est actif.'],
       ['Enfants', 'Le jeu est destiné aux joueurs de 13 ans et plus. Nous ne collectons pas sciemment de données d\'enfants de moins de 13 ans.'],
       ['Tes droits', 'Selon le RGPD, tu as un droit d\'accès, de rectification, d\'effacement et d\'opposition. Comme nous ne stockons pas nous-mêmes de données personnelles, la plupart des données s\'effacent en supprimant les données de l\'app. Pour les données publicitaires, utilise les paramètres de confidentialité des pubs ou les outils de Google. Tu peux aussi saisir la CNIL ou ton autorité de protection des données. Contact : ' + `<a href="mailto:${EMAIL}">${EMAIL}</a>`],
+      ['Supprimer tes données (Glow Snake)', 'Glow Snake (développeur : ' + OWNER + ') n\'a pas de comptes, il n\'y a donc aucun compte à supprimer. Pour supprimer tes données :<br>1. <b>Données du jeu sur ton téléphone</b> (pseudo, scores, skins, missions, réglages) : Paramètres Android → Applications → Glow Snake → Stockage → <b>Effacer les données</b>, ou désinstalle l\'app. Tout est supprimé immédiatement.<br>2. <b>Données publicitaires</b> (identifiant publicitaire, position approximative via l\'IP, interactions avec les pubs, données de plantage et de diagnostic collectées par Google AdMob) : dans le jeu, Menu → Confidentialité → Paramètres de confidentialité des pubs, et dans Paramètres Android → Google → Annonces, <b>Supprimer l\'identifiant publicitaire</b>. Google conserve ou supprime ces données selon ses propres règles (<a href="https://policies.google.com/technologies/retention?hl=fr">Conservation des données Google</a>).<br>3. <b>Nous écrire</b> : e-mail à <a href="mailto:' + EMAIL + '?subject=Glow%20Snake%20data%20deletion">' + EMAIL + '</a> avec l\'objet « Glow Snake data deletion ». Nous ne stockons aucune donnée personnelle sur nos serveurs ; nous répondons sous 30 jours et t\'aidons si besoin à contacter Google.<br>Les preuves d\'achat sont conservées par Google Play comme la loi l\'exige ; nous ne les gardons pas.', 'delete-data'],
       ['Modifications', 'Nous mettons cette page à jour quand l\'app change. La date ci-dessous indique la version actuelle.']
     ], upd: 'Mise à jour', other: 'English · Deutsch'
   }
@@ -76,7 +79,7 @@ for (const k of Object.keys(T)) {
 <nav>${nav(k)}</nav>
 <h1>${t.h1}</h1>
 <p>${t.intro}</p>
-${t.s.map(([h, p]) => `<h2>${h}</h2>\n<p>${p}</p>`).join('\n')}
+${t.s.map(([h, p, id]) => `<h2${id ? ` id="${id}"` : ''}>${h}</h2>\n<p>${p}</p>`).join('\n')}
 <footer>${t.upd}: ${UPDATED[k]} · ${OWNER} · <a href="mailto:${EMAIL}">${EMAIL}</a></footer>
 </main>
 </body>
